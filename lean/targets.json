@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "5babe765d900655031ec5231051202081e3bf1ab69c136a41c1eb29d172a4a60",
-      "source": {
-        "revision": "d9b404eb1f0a5daa92456ee0085c96af0c0561fe",
-        "path": "README.md",
-        "sha256": "0c577d403815e4ec37d73ba08f6ba4c80b70977487a32a5e732393d8924f2991",
-        "authors": [
-          "Omer Tal"
-        ],
-        "locator": "Section 1.1 and Section 2.3, least dimension threshold, pages 1 and 5",
-        "prior_credit": "Omer Tal, Which Integer Rectangles Require a Square of Side Length Seven, arXiv 2612.02855 version one, 1 December 2026."
-      },
       "reading": {
         "en": {
           "statement": "The least natural $k$ for which all integer rectangles with both sides at least $k$ can be tiled by squares of side lengths $2,3,5$ is $10$.",
@@ -35,7 +23,43 @@
           "title": "三种正方形铺砌的最小尺寸阈值",
           "value": "最小元命题既要求十及以上的构造，也要求每个更小阈值均失败。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The construction starts at ten and the nine by seventeen rectangle rules out every bound at most nine.",
+        "correspondence": {
+          "conclusion": "The least natural $k$ for which all integer rectangles with both sides at least $k$ can be tiled by squares of side lengths $2,3,5$ is $10$.",
+          "correspondence": "The least-element statement includes the construction at and above ten and a failure for every smaller bound.",
+          "definitions": "A tiling is a finite set of axis-parallel squares with integer side lengths, contained in the rectangle. Each point of the half-open rectangle belongs to exactly one half-open square. The model allows real corner coordinates. Along any horizontal or vertical line avoiding tile vertices, successive tile widths or heights are integers, so the relevant tile coordinates are integers.",
+          "hypotheses": "Dimensions and allowed side lengths use the bounds written in the proposition.",
+          "reviewer": "site-review-jjPI_0D4QBleFrCCIK63tGx9y67ifRRq0XCUZ8An6U8",
+          "scope": "Section 1.1 and Section 2.3, least dimension threshold, pages 1 and 5",
+          "source_statement": "$10$ is the least possible bound"
+        },
+        "dependencies": "Lean natural and real arithmetic, Mathlib finite sets, and the tile coverage definitions in the file.",
+        "domains": "Natural-number dimensions and side lengths, real corner coordinates, and finite tilings.",
+        "evidence": {
+          "audit_sha256": "64d4236c3eb714a23f005e782e6e12f05fbf30c008e497e416651b35234b8c05",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0973b8be105c0a005a93ae452a589b5e1efd1ef210acc1410440a992a07d4593"
+        },
+        "nonvacuity": "A ten by ten square can be tiled with four squares of side length five.",
+        "preparer": "site-publication-d9b404eb1f0a5daa92456ee0085c96af0c0561fe",
+        "reviewer": "site-review-jjPI_0D4QBleFrCCIK63tGx9y67ifRRq0XCUZ8An6U8",
+        "source_sha256": "0c577d403815e4ec37d73ba08f6ba4c80b70977487a32a5e732393d8924f2991",
+        "target_digest": "5babe765d900655031ec5231051202081e3bf1ab69c136a41c1eb29d172a4a60"
+      },
+      "source": {
+        "authors": [
+          "Omer Tal"
+        ],
+        "locator": "Section 1.1 and Section 2.3, least dimension threshold, pages 1 and 5",
+        "path": "README.md",
+        "prior_credit": "Omer Tal, Which Integer Rectangles Require a Square of Side Length Seven, arXiv 2612.02855 version one, 1 December 2026.",
+        "revision": "d9b404eb1f0a5daa92456ee0085c96af0c0561fe",
+        "sha256": "0c577d403815e4ec37d73ba08f6ba4c80b70977487a32a5e732393d8924f2991"
+      },
+      "state": "ready",
+      "target_digest": "5babe765d900655031ec5231051202081e3bf1ab69c136a41c1eb29d172a4a60"
     }
   }
 }
