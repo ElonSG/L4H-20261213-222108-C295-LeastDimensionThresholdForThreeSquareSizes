@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "十恰是允许的最小下界。九乘十七满足九及以下的阈值但无所需铺砌。",
+      "clause": "source-claim",
+      "conclusion": "IsLeast 同时要求十属于集合，并要求集合的每个元素大于或等于十。",
+      "definitions": "允许边长集合只含二、三、五。所谓铺砌为半开矩形中每一点均由一个方块覆盖。",
+      "dependencies": "上界使用减去宽六条带再拼接。下界使用高九半群中十七的排除。",
+      "hypotheses": "统一以弱不等式约束两个矩形边长。反例必须同时达到被排除的阈值。",
+      "nonvacuity": "十乘十可由二边长方块铺满。搜索验证同一范围内的二十一种底块。",
+      "quantifiers": "在所有自然数阈值形成的集合中取最小元，分别对两个自然边长量化。",
+      "scope_and_credit": "最小阈值在固定稿第1节给出，第2点3节给出归约与下界证据。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0973b8be105c0a005a93ae452a589b5e1efd1ef210acc1410440a992a07d4593",
+  "repository": "lean4human/L4H-20261213-222108-C295-LeastDimensionThresholdForThreeSquareSizes",
+  "reviewer_operation": "site-review-jjPI_0D4QBleFrCCIK63tGx9y67ifRRq0XCUZ8An6U8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第5页将大尺寸减去宽六条带，留下双边十至十五的二十一种有序尺寸。独立搜索确认二十一种都可铺，并核对九乘十七无法只用三种方块。 已逐项核对固定版和 Lean 的量词、边界、覆盖及引用。",
+  "source_digest": "0c577d403815e4ec37d73ba08f6ba4c80b70977487a32a5e732393d8924f2991",
+  "target_id": "proposition"
+}

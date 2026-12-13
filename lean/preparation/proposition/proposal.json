@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$10$ is the least possible bound",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  IsLeast {k : ℕ | ∀ h w : ℕ, k ≤ h → k ≤ w → SquareTileable allow235 h w} 10",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-d9b404eb1f0a5daa92456ee0085c96af0c0561fe",
+  "reading": {
+    "en": {
+      "contribution": "The least-element statement includes the construction at and above ten and a failure for every smaller bound.",
+      "credit": "Omer Tal, Which Integer Rectangles Require a Square of Side Length Seven, arXiv 2612.02855 version one, 1 December 2026.",
+      "motivation": "The least-element statement includes the construction at and above ten and a failure for every smaller bound.",
+      "statement": "The least natural $k$ for which all integer rectangles with both sides at least $k$ can be tiled by squares of side lengths $2,3,5$ is $10$.",
+      "title": "Least dimension threshold for tiling with three square sizes"
+    },
+    "zh": {
+      "contribution": "最小元命题既要求十及以上的构造，也要求每个更小阈值均失败。",
+      "credit": "Omer Tal，哪些整数矩形需要边长为七的正方形，arXiv 2612.02855 第一版，二〇二六年十二月一日。",
+      "motivation": "最小元命题既要求十及以上的构造，也要求每个更小阈值均失败。",
+      "statement": "使得两边均至少为 $k$ 的所有整数矩形都能用边长为 $2,3,5$ 的正方形铺砌的最小自然数 $k$ 是 $10$。",
+      "title": "三种正方形铺砌的最小尺寸阈值"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-222108-C295-LeastDimensionThresholdForThreeSquareSizes",
+  "review_scope": {
+    "boundary_cases": "The construction starts at ten and the nine by seventeen rectangle rules out every bound at most nine.",
+    "correspondence": {
+      "conclusion": "The least natural $k$ for which all integer rectangles with both sides at least $k$ can be tiled by squares of side lengths $2,3,5$ is $10$.",
+      "correspondence": "The least-element statement includes the construction at and above ten and a failure for every smaller bound.",
+      "definitions": "A tiling is a finite set of axis-parallel squares with integer side lengths, contained in the rectangle. Each point of the half-open rectangle belongs to exactly one half-open square. The model allows real corner coordinates. Along any horizontal or vertical line avoiding tile vertices, successive tile widths or heights are integers, so the relevant tile coordinates are integers.",
+      "hypotheses": "Dimensions and allowed side lengths use the bounds written in the proposition.",
+      "reviewer": "site-review-jjPI_0D4QBleFrCCIK63tGx9y67ifRRq0XCUZ8An6U8",
+      "scope": "Section 1.1 and Section 2.3, least dimension threshold, pages 1 and 5",
+      "source_statement": "$10$ is the least possible bound"
+    },
+    "dependencies": "Lean natural and real arithmetic, Mathlib finite sets, and the tile coverage definitions in the file.",
+    "domains": "Natural-number dimensions and side lengths, real corner coordinates, and finite tilings.",
+    "nonvacuity": "A ten by ten square can be tiled with four squares of side length five.",
+    "preparer": "site-publication-d9b404eb1f0a5daa92456ee0085c96af0c0561fe",
+    "reviewer": "site-review-jjPI_0D4QBleFrCCIK63tGx9y67ifRRq0XCUZ8An6U8",
+    "source_sha256": "0c577d403815e4ec37d73ba08f6ba4c80b70977487a32a5e732393d8924f2991",
+    "target_digest": "5babe765d900655031ec5231051202081e3bf1ab69c136a41c1eb29d172a4a60"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Omer Tal"
+    ],
+    "locator": "Section 1.1 and Section 2.3, least dimension threshold, pages 1 and 5",
+    "path": "README.md",
+    "prior_credit": "Omer Tal, Which Integer Rectangles Require a Square of Side Length Seven, arXiv 2612.02855 version one, 1 December 2026.",
+    "revision": "d9b404eb1f0a5daa92456ee0085c96af0c0561fe",
+    "sha256": "0c577d403815e4ec37d73ba08f6ba4c80b70977487a32a5e732393d8924f2991"
+  },
+  "source_digest": "0c577d403815e4ec37d73ba08f6ba4c80b70977487a32a5e732393d8924f2991",
+  "sources": {
+    "README.md": {
+      "sha256": "0c577d403815e4ec37d73ba08f6ba4c80b70977487a32a5e732393d8924f2991"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nstructure SquareTile where\n  left : ℝ\n  bottom : ℝ\n  side : ℕ\n\ndef SquareTile.covers (tile : SquareTile) (x y : ℝ) : Prop :=\n  tile.left ≤ x ∧ x < tile.left + tile.side ∧\n  tile.bottom ≤ y ∧ y < tile.bottom + tile.side\n\ndef SquareTiling (h w : ℕ) (tiles : Finset SquareTile) : Prop :=\n  (∀ t ∈ tiles, 0 < t.side ∧ 0 ≤ t.left ∧ 0 ≤ t.bottom ∧\n    t.left + t.side ≤ w ∧ t.bottom + t.side ≤ h) ∧\n  ∀ x y : ℝ, 0 ≤ x → x < w → 0 ≤ y → y < h →\n    ∃! t : SquareTile, t ∈ tiles ∧ t.covers x y\n\ndef SquareTileable (allow : ℕ → Prop) (h w : ℕ) : Prop :=\n  ∃ tiles : Finset SquareTile, SquareTiling h w tiles ∧ ∀ t ∈ tiles, allow t.side\n\ndef needsSevenTile (h w : ℕ) : Prop :=\n  SquareTileable (fun s => 2 ≤ s) h w ∧\n  ¬ SquareTileable (fun s => 2 ≤ s ∧ s ≠ 7) h w\n\ndef allow235 (s : ℕ) : Prop := s = 2 ∨ s = 3 ∨ s = 5\n\ndef allow2357 (s : ℕ) : Prop := allow235 s ∨ s = 7\n\ndef wishpool_target_prop : Prop :=\n  IsLeast {k : ℕ | ∀ h w : ℕ, k ≤ h → k ≤ w → SquareTileable allow235 h w} 10\n",
+    "state": "preparing",
+    "target_digest": "5babe765d900655031ec5231051202081e3bf1ab69c136a41c1eb29d172a4a60"
+  },
+  "target_id": "proposition"
+}
