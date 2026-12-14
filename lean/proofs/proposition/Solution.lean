@@ -349,7 +349,7 @@ private theorem small_upper {h w : ℕ} (h10 : 10 ≤ h) (h15 : h ≤ 15)
   · exact transpose_tiling (stack_tiling seven_by_thirteen seven_by_thirteen)
   · exact grid 2 (by decide) (Or.inl rfl) 7 7
 
-theorem tileable_from_ten (h w : ℕ) (hh : 10 ≤ h) (hw : 10 ≤ w) :
+private theorem tileable_from_ten (h w : ℕ) (hh : 10 ≤ h) (hw : 10 ≤ w) :
     SquareTileable allow235 h w := by
   generalize measure : h + w = n
   induction n using Nat.strongRecOn generalizing h w with
@@ -366,8 +366,6 @@ theorem tileable_from_ten (h w : ℕ) (hh : 10 ≤ h) (hw : 10 ≤ w) :
     by_cases horder : h ≤ w
     · exact small_upper hh (by omega) hw (by omega) horder
     exact transpose_tiling (small_upper hw (by omega) hh (by omega) (by omega))
-
-namespace SquareTiling
 
 private lemma row_separation {h w : ℕ} {tiles : Finset SquareTile} {a b : SquareTile}
     (tiling : SquareTiling h w tiles) (ha : a ∈ tiles) (hb : b ∈ tiles) (hne : a ≠ b)
@@ -429,7 +427,7 @@ private lemma integral_cover_at_nat_x {h w : ℕ} {tiles : Finset SquareTile}
         linarith [hac.1]
 
 /-- Integer side lengths force integer left coordinates in an exact tiling. -/
-theorem exists_nat_left {h w : ℕ} {tiles : Finset SquareTile}
+private theorem exists_nat_left {h w : ℕ} {tiles : Finset SquareTile}
     (tiling : SquareTiling h w tiles) (t : SquareTile) (ht : t ∈ tiles) :
     ∃ n : ℕ, t.left = n := by
   obtain ⟨hp, hx, hy, hxw, hyh⟩ := tiling.1 t ht
@@ -481,25 +479,23 @@ private theorem transpose_bounds {h w : ℕ} {tiles : Finset SquareTile}
     exact congrArg transposeTile (huniq a ⟨ha, (htCov a x y).1 hsc⟩)
 
 /-- Integer side lengths also force integer bottom coordinates. -/
-theorem exists_nat_bottom {h w : ℕ} {tiles : Finset SquareTile}
+private theorem exists_nat_bottom {h w : ℕ} {tiles : Finset SquareTile}
     (tiling : SquareTiling h w tiles) (t : SquareTile) (ht : t ∈ tiles) :
     ∃ n : ℕ, t.bottom = n :=
   exists_nat_left (transpose_bounds tiling) (transposeTile t) (Finset.mem_map.mpr ⟨t, ht, rfl⟩)
 
-end SquareTiling
-
-def CertifiedGrid (allow : ℕ → Prop) (h w : ℕ) (tiles : Finset GridTile) : Prop :=
+private def CertifiedGrid (allow : ℕ → Prop) (h w : ℕ) (tiles : Finset GridTile) : Prop :=
   (∀ t ∈ tiles, allow t.size ∧ t.x + t.size ≤ w ∧ t.y + t.size ≤ h) ∧
     ∀ i : Fin w, ∀ j : Fin h, ∃! t : tiles, GridTile.covers t i j
 
-theorem certifiedGrid_of_squareTileable {allow : ℕ → Prop} {h w : ℕ}
+private theorem certifiedGrid_of_squareTileable {allow : ℕ → Prop} {h w : ℕ}
     (hs : SquareTileable allow h w) : ∃ tiles, CertifiedGrid allow h w tiles := by
   classical
   obtain ⟨S, hS, hallowS⟩ := hs
   have hintegral (t : S) : ∃ a : GridTile, realTile a = t.val := by
     obtain ⟨⟨l, b, s⟩, ht⟩ := t
-    obtain ⟨x, hx⟩ := SquareTiling.exists_nat_left hS ⟨l, b, s⟩ ht
-    obtain ⟨y, hy⟩ := SquareTiling.exists_nat_bottom hS ⟨l, b, s⟩ ht
+    obtain ⟨x, hx⟩ := exists_nat_left hS ⟨l, b, s⟩ ht
+    obtain ⟨y, hy⟩ := exists_nat_bottom hS ⟨l, b, s⟩ ht
     refine ⟨⟨x, y, s⟩, ?_⟩
     exact (SquareTile.mk.injEq ..).mpr ⟨hx.symm, hy.symm, rfl⟩
   choose ofReal hofReal using hintegral
@@ -539,17 +535,11 @@ theorem certifiedGrid_of_squareTileable {allow : ℕ → Prop} {h w : ℕ}
     rw [hreal]
     exact hu (realTile b.val) ⟨(hmem b.val).1 b.property, (aligns b.val i.val j.val).2 hb⟩
 
-namespace NineWidth
-
-theorem generated_without_seven {n a b : ℕ} (hn : n = 3 * a + 5 * b) (hb : b ≠ 1) :
+private theorem generated_without_seven {n a b : ℕ} (hn : n = 3 * a + 5 * b) (hb : b ≠ 1) :
     ∃ a' b' : ℕ, n = 3 * a' + 10 * b' := by
   by_cases he : b % 2 = 0
   · exact ⟨a, b / 2, by omega⟩
   · exact ⟨a + 5, (b - 3) / 2, by omega⟩
-
-end NineWidth
-
-namespace NineWidthParity
 
 private theorem vert_disjoint {n : ℕ} {allow : ℕ → Prop} {tiles : Finset GridTile}
     (hgrid : CertifiedGrid allow 9 n tiles) {a b : GridTile} (ha : a ∈ tiles)
@@ -571,7 +561,7 @@ private theorem vert_disjoint {n : ℕ} {allow : ℕ → Prop} {tiles : Finset G
   have heb := huniq ⟨b, hb⟩ ⟨hxb.1, hxb.2, le_max_right _ _, hyb⟩
   exact hne (congrArg Subtype.val (hea.trans heb.symm))
 
-theorem large_starts_even {n : ℕ} {allow : ℕ → Prop} {tiles : Finset GridTile}
+private theorem large_starts_even {n : ℕ} {allow : ℕ → Prop} {tiles : Finset GridTile}
     (hgrid : CertifiedGrid allow 9 n tiles) (hmin : ∀ s, allow s → 2 ≤ s)
     {a : GridTile} (ha : a ∈ tiles) (hsize : a.size = 5 ∨ a.size = 7) :
     a.y % 2 = 0 := by
@@ -609,7 +599,7 @@ theorem large_starts_even {n : ℕ} {allow : ℕ → Prop} {tiles : Finset GridT
     have h := vert_disjoint hgrid ha b.property hab hxa hbX
     omega
 
-theorem large_projection_disjoint {n : ℕ} {allow : ℕ → Prop} {tiles : Finset GridTile}
+private theorem large_projection_disjoint {n : ℕ} {allow : ℕ → Prop} {tiles : Finset GridTile}
     (hgrid : CertifiedGrid allow 9 n tiles)
     {a b : GridTile} (ha : a ∈ tiles) (hb : b ∈ tiles) (hne : a ≠ b)
     (hsizeA : 5 ≤ a.size) (hsizeB : 5 ≤ b.size) :
@@ -620,10 +610,6 @@ theorem large_projection_disjoint {n : ℕ} {allow : ℕ → Prop} {tiles : Fins
   have h := vert_disjoint hgrid ha hb hne (Finset.mem_Ico.mp hxa) (Finset.mem_Ico.mp hxb)
   omega
 
-end NineWidthParity
-
-
-namespace NineWidthWeights
 
 private def cells (h w : ℕ) : Finset (ℕ × ℕ) :=
   Finset.range w ×ˢ Finset.range h
@@ -637,7 +623,7 @@ private theorem mem_tileCells {t : GridTile} {p : ℕ × ℕ} :
   rcases p with ⟨x, y⟩
   simp [tileCells, and_assoc]
 
-theorem sum_cells_as_tiles {h w : ℕ} {allow : ℕ → Prop} {tiles : Finset GridTile}
+private theorem sum_cells_as_tiles {h w : ℕ} {allow : ℕ → Prop} {tiles : Finset GridTile}
     (ht : CertifiedGrid allow h w tiles) (weight : ℕ × ℕ → ℤ) :
     ∑ q ∈ cells h w, weight q = ∑ t ∈ tiles, ∑ q ∈ tileCells t, weight q := by
   classical
@@ -730,7 +716,7 @@ private theorem large_sum_le_width {n : ℕ} {tiles : Finset GridTile}
     intro a ha b hb hab
     have h₁ := Finset.mem_filter.mp (show a ∈ large tiles from ha)
     have h₂ := Finset.mem_filter.mp (show b ∈ large tiles from hb)
-    exact NineWidthParity.large_projection_disjoint ht h₁.1 h₂.1 hab h₁.2 h₂.2
+    exact large_projection_disjoint ht h₁.1 h₂.1 hab h₁.2 h₂.2
   have hsub : (large tiles).biUnion lx ⊆ Finset.range n := by
     intro x hx
     obtain ⟨t, ht₁, htx⟩ := Finset.mem_biUnion.mp hx
@@ -768,9 +754,9 @@ private theorem row_divisible {n : ℕ} {tiles : Finset GridTile} (ht : Certifie
     rcases hs with h | h | h | h
     · simp [h]
     · simp [h]
-    · have he := NineWidthParity.large_starts_even ht hm hmem (Or.inl h)
+    · have he := large_starts_even ht hm hmem (Or.inl h)
       simp [h, sign, he]
-    · have he := NineWidthParity.large_starts_even ht hm hmem (Or.inr h)
+    · have he := large_starts_even ht hm hmem (Or.inr h)
       simp [h, sign, he]
   have hsum := Finset.dvd_sum hstep
   rw [Finset.sum_sub_distrib, ← sum_cells_as_tiles ht, total_row_weight, ← Finset.sum_filter] at hsum
@@ -854,7 +840,7 @@ private theorem certified_widen {allow : ℕ → Prop} {n : ℕ} {tiles : Finset
   obtain ⟨hs, hx, hy⟩ := h.1 t hm
   exact ⟨hl t.size hs, hx, hy⟩
 
-theorem needs_width_without_seven {n : ℕ} (h : SquareTileable allow235 9 n) :
+private theorem needs_width_without_seven {n : ℕ} (h : SquareTileable allow235 9 n) :
     ∃ a b : ℕ, n = 3 * a + 10 * b := by
   obtain ⟨tiles, ht⟩ := certifiedGrid_of_squareTileable h
   have ht' : CertifiedGrid legal 9 n tiles :=
@@ -877,14 +863,12 @@ theorem needs_width_without_seven {n : ℕ} (h : SquareTileable allow235 9 n) :
     rw [← hc]
     exact not_one_large ht'
   rw [h7, Nat.mul_zero, add_zero] at ha
-  exact NineWidth.generated_without_seven ha hnot
-
-end NineWidthWeights
+  exact generated_without_seven ha hnot
 
 theorem wishpool_solution : wishpool_target_prop := by
   refine ⟨tileable_from_ten, ?_⟩
   intro k hk
   change ∀ h w : ℕ, k ≤ h → k ≤ w → SquareTileable allow235 h w at hk
   by_contra! h
-  obtain ⟨a, b, hab⟩ := NineWidthWeights.needs_width_without_seven (hk 9 17 (by omega) (by omega))
+  obtain ⟨a, b, hab⟩ := needs_width_without_seven (hk 9 17 (by omega) (by omega))
   omega
